@@ -4,11 +4,13 @@
       <input ref="name" data="yangka" class="input-field"/> <span>姓名</span>
     </div>
     <div class="form-item">
-      <button v-on:click="showName" class="btn">abc</button>
+      <button v-on:click="showName" class="btn">console打印name</button>
     </div>
-    <MySalaryInfo ref="salaryInfo"></MySalaryInfo>
+    <!-- 将父组件 `App.vue` 中一个叫做 `salaryInfo` 的 JavaScript 变量的值，动态地绑定到子组件 `MySalaryInfo` 的 `salary-info` prop 上。 -->
+    <MySalaryInfo :salary-info="salaryInfo"></MySalaryInfo>
+    <p>父组件中的 SalaryInfo: {{ salaryInfo }}</p>
     <div class="form-item">
-      <button @click="showRef" class="btn">showRef</button>
+      <button @click="showRef" class="btn">修改薪水</button>
     </div>
   </div>
 </template>
@@ -29,12 +31,13 @@ function showName() {
   }
 }
 
-let salaryInfo = ref()
+let salaryInfo = reactive({
+  name: "yangkai",
+  salary: 15000,
+})
+
 function showRef() {
-  console.log(salaryInfo)
-  console.log(salaryInfo.value)  // proxy对象
-  console.log(salaryInfo.value.name)
-  console.log(salaryInfo.value.salary)
+  salaryInfo.salary += 1000
 }
 </script>
 

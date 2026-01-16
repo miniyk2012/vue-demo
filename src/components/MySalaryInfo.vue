@@ -1,10 +1,12 @@
 <template>
     <div class="form-item">
-        <label>姓名:</label><input v-model="name" class="input-field"/>
+        <label>姓名:</label><input v-model="salaryInfo.name" class="input-field"/>
     </div>
     <div class="form-item">
-        <label>薪水:</label><input type="number" v-model="salary" class="input-field"/>
+        <label>薪水:</label><input type="number" v-model="salaryInfo.salary" class="input-field"/>
     </div>
+    <br/>
+    {{ salaryInfo }}
 </template>
 
 
@@ -15,12 +17,11 @@
 </script>
 
 <script setup lang="ts">
-    import {ref} from 'vue'
-
-    let name = ref("yangkai")
-    let salary = ref(1000)
-
-    defineExpose({salary})
+    import { SalaryInfo } from '@/types/salaryInfo';
+    // defineProps([
+    //     "salaryInfo"
+    // ])
+    defineProps<{salaryInfo:SalaryInfo}>()
 </script>
 
 
