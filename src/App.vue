@@ -1,11 +1,5 @@
 <template>
   <div class="container">
-    <div class="form-item">
-      <input ref="name" data="yangka" class="input-field"/> <span>姓名</span>
-    </div>
-    <div class="form-item">
-      <button v-on:click="showName" class="btn">console打印name</button>
-    </div>
     <!-- 将父组件 `App.vue` 中一个叫做 `salaryInfo` 的 JavaScript 变量的值，动态地绑定到子组件 `MySalaryInfo` 的 `salary-info` prop 上。 -->
     <MySalaryInfo :salary-info="salaryInfo"></MySalaryInfo>
     <p>父组件中的 SalaryInfo: {{ salaryInfo }}</p>
@@ -19,17 +13,6 @@
 import { ref, reactive, Ref } from "vue";
 import MySalaryInfo from "./components/MySalaryInfo.vue"
 
-// name is a template ref, so it will hold an HTMLInputElement or null
-const name: Ref<HTMLInputElement | null> = ref(null);
-
-function showName() {
-  console.log(name.value);
-  // To access the input's value, you would do name.value.value
-  if (name.value) { // Type guard to ensure name.value is not null
-    console.log(name.value.value);
-    console.log(name.value.getAttribute('data'));
-  }
-}
 
 let salaryInfo = reactive({
   name: "yangkai",
