@@ -4,23 +4,53 @@
     <MySalaryInfo :salary-info="salaryInfo"></MySalaryInfo>
     <p>父组件中的 SalaryInfo: {{ salaryInfo }}</p>
     <div class="form-item">
-      <button @click="showRef" class="btn">修改薪水</button>
+      <button class="btn" @click="showRef">修改薪水</button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, Ref } from "vue";
-import MySalaryInfo from "./components/MySalaryInfo.vue"
+import {
+  reactive,
+  onBeforeMount,
+  onMounted,
+  onBeforeUpdate,
+  onUpdated,
+  onBeforeUnmount,
+  onUnmounted
+} from "vue";
+import MySalaryInfo from "./components/MySalaryInfo.vue";
 
+console.log("setup");
+onBeforeMount(() => {
+  console.log("挂载之前");
+});
+
+onMounted(() => {
+  console.log("掛在完畢")
+})
+
+onBeforeUpdate(() => {
+  console.log("更新之前")
+})
+onUpdated(() => {
+  console.log("更新完毕")
+})
+onBeforeUnmount(() => {
+  console.log("卸载之前")
+})
+
+onUnmounted(() => {
+  console.log("卸载完毕")
+})
 
 let salaryInfo = reactive({
   name: "yangkai",
   salary: 15000,
-})
+});
 
 function showRef() {
-  salaryInfo.salary += 1000
+  salaryInfo.salary += 1000;
 }
 </script>
 

@@ -10,12 +10,6 @@
 </template>
 
 
-<script lang="ts">
-    export default {
-        name: "SalaryInfoComponent"
-    }
-</script>
-
 <script setup lang="ts">
     import { SalaryInfo } from '@/types/salaryInfo';
     // defineProps([
@@ -23,6 +17,14 @@
     // ])
     defineProps<{salaryInfo:SalaryInfo}>()
 </script>
+
+<script lang="ts">
+    export default {
+        name: "SalaryInfoComponent"
+    }
+</script>
+
+
 
 
 <style scoped>
