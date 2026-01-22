@@ -13,7 +13,10 @@
     "lint": "eslint . --fix"
   },
   "dependencies": {
-    "vue": "^3.5.26"
+    "arco-cli": "^1.27.5",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.26",
+    "vue-router": "^4.6.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
